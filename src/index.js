@@ -1,3 +1,4 @@
+require("./loadEnv");
 const express = require("express");
 const bodyParser = require("body-parser");
 const ethRouter = require("./routes/ethRouter");
@@ -12,7 +13,7 @@ app.use(
 const apiPort = 3001;
 
 let session = require("express-session")({
-  secret: "csc301-savifinance",
+  secret: process.env.SESSION_SECRET || "dev-only-session-secret",
   resave: true,
   saveUninitialized: true,
   cookie: {

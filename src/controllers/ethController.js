@@ -4,6 +4,9 @@ const provider = "https://ethereum-sepolia.publicnode.com";
 const web3Provider = new Web3.providers.HttpProvider(provider);
 const web3 = new Web3(web3Provider);
 
+// Etherscan API key, set via ETHERSCAN_API_KEY in .env (see .env.example)
+const ETHERSCAN_API_KEY = process.env.ETHERSCAN_API_KEY || "";
+
 const getBlockNumber = async (req, res) => {
   try {
     const blockNumber = await web3.eth.getBlockNumber();
@@ -63,7 +66,7 @@ const getTransactionHistory = async (req, res) => {
   try {
     const address = req.query.address;
     const response = await axios.get(
-      `https://api-sepolia.etherscan.io/api?module=account&action=txlist&address=${address}&startblock=0&endblock=99999999&page=1&offset=10&sort=asc&apikey=DAWS3QRDETC784RT8A41VUGAXXC4QG5G54`
+      `https://api-sepolia.etherscan.io/api?module=account&action=txlist&address=${address}&startblock=0&endblock=99999999&page=1&offset=10&sort=asc&apikey=${ETHERSCAN_API_KEY}`
     );
     const data = response.data;
 
